@@ -150,10 +150,13 @@ libcore_static = static_library(
                         userspace],
         build_by_default : false)
 
-libcore = static_library(
-        libcore_name + '-all',
+libcore = shared_library(
+        libcore_name,
         c_args : ['-fvisibility=default'],
         implicit_include_directories : false,
+        link_args : ['-shared',
+                     '-Wl,--version-script=' + libshared_sym_path],
+        link_depends : libshared_sym_path,
         link_whole: libcore_static,
         link_with : libshared,
         install : true,

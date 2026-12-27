@@ -420,11 +420,14 @@ libshared_static = static_library(
         c_args : ['-fvisibility=default'],
         build_by_default : false)
 
-libshared = static_library(
-        libshared_name + '-all',
+libshared = shared_library(
+        libshared_name,
         include_directories : includes,
         implicit_include_directories : false,
         c_args : ['-fvisibility=default'],
+        link_args : ['-shared',
+                     '-Wl,--version-script=' + libshared_sym_path],
+        link_depends : libshared_sym_path,
         link_whole : [libc_wrapper_static,
                       libshared_static,
                       libbasic_static,
