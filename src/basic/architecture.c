@@ -116,6 +116,10 @@ Architecture uname_architecture(void) {
 #elif defined(__tilegx__)
                 { "tilegx",     ARCHITECTURE_TILEGX   },
 
+#elif defined(__wasm32__)
+                { "wasm64",     ARCHITECTURE_WASM64   },
+                { "wasm32",     ARCHITECTURE_WASM32   },
+
 #else
 #  error "Please register your architecture here!"
 #endif
@@ -172,6 +176,8 @@ static const char *const architecture_table[_ARCHITECTURE_MAX] = {
         [ARCHITECTURE_SPARC64]     = "sparc64",
         [ARCHITECTURE_SPARC]       = "sparc",
         [ARCHITECTURE_TILEGX]      = "tilegx",
+        [ARCHITECTURE_WASM32]      = "wasm32",
+        [ARCHITECTURE_WASM64]      = "wasm64",
 };
 
 DEFINE_STRING_TABLE_LOOKUP(architecture, Architecture);

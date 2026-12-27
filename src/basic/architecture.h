@@ -41,6 +41,8 @@ typedef enum Architecture {
         ARCHITECTURE_SPARC,
         ARCHITECTURE_SPARC64,
         ARCHITECTURE_TILEGX,
+        ARCHITECTURE_WASM32,
+        ARCHITECTURE_WASM64,
         ARCHITECTURE_X86,
         ARCHITECTURE_X86_64,
         _ARCHITECTURE_MAX,
@@ -238,6 +240,9 @@ Architecture uname_architecture(void);
 #    define native_architecture() ARCHITECTURE_ARC
 #    define LIB_ARCH_TUPLE "arc-linux"
 #  endif
+#elif defined(__wasm32__)
+#  define native_architecture() ARCHITECTURE_WASM32
+#  define LIB_ARCH_TUPLE "wasm32-linux-muslwali"
 #else
 #  error "Please register your architecture here!"
 #endif

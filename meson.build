@@ -2112,22 +2112,16 @@ subdir('src/libsystemd')
 subdir('src/shared')
 subdir('src/libudev')
 
-libsystemd = shared_library(
+libsystemd = static_library(
         'systemd',
-        version : libsystemd_version,
         include_directories : libsystemd_includes,
         implicit_include_directories : false,
-        link_args : ['-shared',
-                     # Make sure our library is never deleted from memory, so that our open logging fds don't leak on dlopen/dlclose cycles.
-                     '-z', 'nodelete',
-                     '-Wl,--version-script=' + libsystemd_sym_path],
         link_with : [libc_wrapper_static,
                      libbasic_static],
         link_whole : [libsystemd_static],
         dependencies : [librt,
                         threads,
                         userspace],
-        link_depends : libsystemd_sym,
         install : true,
         install_tag: 'libsystemd',
         install_dir : libdir)
@@ -2161,18 +2155,14 @@ else
         alias_target('libsystemd', libsystemd)
 endif
 
-libudev = shared_library(
+libudev = static_library(
         'udev',
-        version : libudev_version,
         include_directories : includes,
         implicit_include_directories : false,
-        link_args : ['-shared',
-                     '-Wl,--version-script=' + libudev_sym_path],
         link_with : [libsystemd_static],
         link_whole : libudev_basic,
         dependencies : [threads,
                         userspace],
-        link_depends : libudev_sym,
         install : true,
         install_tag: 'libudev',
         install_dir : libdir)
